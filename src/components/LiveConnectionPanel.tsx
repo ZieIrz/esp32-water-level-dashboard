@@ -109,6 +109,11 @@ export function LiveConnectionPanel({
               placeholder="http://192.168.1.50/telemetry"
               className="mt-1 w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3 py-2 font-mono text-xs text-slate-100 placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none"
             />
+            <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
+              ESP32 dan perangkat yang membuka dashboard harus berada di jaringan
+              yang sama. Saat dashboard HTTPS meminta akses ke IP lokal, izinkan
+              permintaan Local Network di browser.
+            </p>
           </div>
           <div>
             <label

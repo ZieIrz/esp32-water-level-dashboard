@@ -49,6 +49,8 @@ bool pumpState = false;
 float lastDistanceCm = 0.0f;
 String sensorStatus = "NORMAL";
 unsigned long lastSampleMs = 0;
+unsigned long lastWifiReconnectMs = 0;
+bool wasWifiConnected = false;
 
 void setPump(bool active) {
   pumpState = active;
@@ -87,24 +89,33 @@ void setup() {
   pinMode(RELAY_PIN, OUTPUT);
   setPump(false);
 
+  WiFi.mode(WIFI_STA);
+  WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  Serial.print("Menghubungkan ke Wi-Fi");
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println();
-  Serial.print("IP ESP32: ");
-  Serial.println(WiFi.localIP());
+  lastWifiReconnectMs = millis();
+  Serial.println("Menghubungkan ke Wi-Fi; kontrol sensor tetap berjalan.");
 
   server.on("/telemetry", HTTP_GET, handleTelemetry);
   server.begin();
 }
 
 void loop() {
+  const unsigned long now = millis();
+  const bool wifiConnected = WiFi.status() == WL_CONNECTED;
+  if (wifiConnected && !wasWifiConnected) {
+    Serial.print("IP ESP32: ");
+    Serial.println(WiFi.localIP());
+  } else if (!wifiConnected && wasWifiConnected) {
+    Serial.println("Wi-Fi terputus; kontrol tetap berjalan.");
+  }
+  if (!wifiConnected && now - lastWifiReconnectMs >= 10000UL) {
+    WiFi.reconnect();
+    lastWifiReconnectMs = now;
+  }
+  wasWifiConnected = wifiConnected;
+
   server.handleClient();
 
-  unsigned long now = millis();
   if (now - lastSampleMs >= SAMPLE_INTERVAL_MS) {
     lastSampleMs = now;
     lastDistanceCm = readDistanceCm();

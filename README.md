@@ -73,6 +73,14 @@ Firmware mandiri dengan nilai default tersedia di [`firmware/esp32_water_level_c
 
 Nilai default pin dan threshold sudah mengikuti konfigurasi dashboard. Untuk mengubahnya, edit konstanta di bagian atas file. Jika memakai versi Wi-Fi dari tab **Firmware Generator**, ganti `NAMA_WIFI_ANDA` dan `PASSWORD_WIFI_ANDA`, lalu arahkan panel Live dashboard ke `http://<IP-ESP32>/telemetry`.
 
+### Menghubungkan Mode Live
+
+1. Di dashboard, buka **Konfigurasi Parameter & ESP32 Firmware Generator → Firmware Generator (.ino)**, centang opsi Wi-Fi + Endpoint HTTP JSON, lalu unduh firmware.
+2. Isi `WIFI_SSID` dan `WIFI_PASS` dengan jaringan 2.4 GHz yang sama dengan perangkat untuk membuka dashboard, kemudian upload ke ESP32.
+3. Buka Serial Monitor pada `115200` baud dan catat alamat IP ESP32 yang tercetak setelah Wi-Fi tersambung.
+4. Pastikan `http://<IP-ESP32>/telemetry` menampilkan JSON, lalu di dashboard pilih **Mode Live → HTTP JSON**, isi URL tersebut, dan klik **Hubungkan ke ESP32**.
+5. Jika dashboard dibuka lewat HTTPS di Chrome, izinkan permintaan akses Local Network saat diminta. Dashboard dan ESP32 harus berada pada LAN yang sama.
+
 **Wiring penting:** HC-SR04 `TRIG -> GPIO 5`, `ECHO -> GPIO 18` melalui pembagi tegangan 5 V ke 3.3 V, dan relay active-high `IN -> GPIO 23`.
 
 ## Deploy ke Vercel
