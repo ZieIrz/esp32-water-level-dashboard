@@ -67,6 +67,14 @@ npm run build
 
 ---
 
+## Upload Firmware ke ESP32
+
+Firmware mandiri dengan nilai default tersedia di [`firmware/esp32_water_level_controller.ino`](firmware/esp32_water_level_controller.ino). Buka file ini lewat Arduino IDE, pilih board **ESP32 Dev Module**, pilih port ESP32, lalu upload. Serial Monitor memakai baud rate `115200`.
+
+Nilai default pin dan threshold sudah mengikuti konfigurasi dashboard. Untuk mengubahnya, edit konstanta di bagian atas file. Jika memakai versi Wi-Fi dari tab **Firmware Generator**, ganti `NAMA_WIFI_ANDA` dan `PASSWORD_WIFI_ANDA`, lalu arahkan panel Live dashboard ke `http://<IP-ESP32>/telemetry`.
+
+**Wiring penting:** HC-SR04 `TRIG -> GPIO 5`, `ECHO -> GPIO 18` melalui pembagi tegangan 5 V ke 3.3 V, dan relay active-high `IN -> GPIO 23`.
+
 ## Deploy ke Vercel
 
 1. Push repository ini ke GitHub.
